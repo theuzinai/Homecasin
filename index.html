@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover" />
+<title>k20.com0204</title>
+<style>
+  :root{
+    --bg:#2c2440;           /* roxo escuro */
+    --card:#372f49;
+    --accent:#f5c22a;       /* dourado */
+    --btn-grad: linear-gradient(90deg,#2ee59d,#ffb86b);
+    --glass: rgba(255,255,255,0.03);
+    --muted: rgba(255,255,255,0.6);
+    --radius:14px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  /* Reset e básico */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background: linear-gradient(180deg,var(--bg) 0%, #1f1830 100%);
+    color:#fff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding-bottom:84px; /* espaço para bottom nav */
+  }
+
+  /* Container central (mobile width) */
+  .wrap{
+    max-width:430px;
+    margin:0 auto;
+    padding:12px;
+  }
+
+  /* Header */
+  header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .hamb{
+    width:44px;height:44px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center;
+  }
+  .logo{
+    font-weight:800;font-size:20px;color:var(--accent);letter-spacing:0.5px;
+  }
+  .actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .btn{
+    border:none;padding:8px 14px;border-radius:12px;font-weight:700;cursor:pointer;
+  }
+  .btn.login{background:var(--btn-grad);color:#111;}
+  .btn.register{background:linear-gradient(90deg,#ffb86b,#f77);color:#111;}
+
+  /* Banner / Carousel */
+  .carousel{
+    position:relative;
+    border-radius:14px;
+    overflow:hidden;
+    background: linear-gradient(90deg,#4b2b7b,#6b2a9a);
+    padding:14px;
+    margin-bottom:14px;
+  }
+  .carousel .slides{display:flex;transition:transform .45s ease}
+  .slide{
+    min-width:100%;display:flex;gap:12px;align-items:center;color:#fff;
+  }
+  .slide .thumb{
+    width:120px;height:80px;border-radius:10px;background:linear-gradient(45deg,#ffb86b,#f5c22a);
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#222;
+  }
+  .dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.25);cursor:pointer}
+  .dot.active{background:var(--accent)}
+
+  /* Categories */
+  .cats{display:flex;gap:10px;margin-bottom:12px;overflow:auto;padding-bottom:4px}
+  .cat{flex:0 0 auto;width:72px;height:72px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:8px}
+  .cat i{font-size:22px;opacity:0.95}
+  .cat span{font-size:12px;color:var(--muted)}
+
+  /* Promo strip */
+  .promo{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:10px;margin-bottom:12px;color:var(--muted);display:flex;align-items:center;gap:10px;font-weight:600}
+
+  /* Grid games */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));
+    border-radius:12px;padding:8px;position:relative;overflow:hidden;
+  }
+  .card .img{
+    width:100%;height:92px;border-radius:8px;background:linear-gradient(45deg,#ffa, #f99);display:flex;align-items:end;justify-content:center;padding:8px;font-weight:800;color:#222;
+  }
+  .card .title{font-size:12px;margin-top:6px;color:var(--muted);font-weight:700;text-align:center}
+  .card .star{position:absolute;top:8px;right:8px;background:rgba(255,255,255,0.06);width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+
+  /* Timer badge */
+  .timer{
+    position:absolute;right:8px;bottom:8px;background:linear-gradient(90deg,#33d8a4,#f97);padding:6px 8px;border-radius:12px;font-weight:700;font-size:12px;color:#111;
+  }
+
+  /* Floating chat */
+  .chat{
+    position:fixed;left:18px;bottom:100px;width:58px;height:58px;border-radius:14px;background:linear-gradient(90deg,#34d8a4,#6be6ff);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,0.4);cursor:pointer;border:3px solid rgba(255,255,255,0.06);
+  }
+
+  /* Bottom nav */
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;height:72px;background:linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.35));backdrop-filter: blur(6px);display:flex;align-items:center;justify-content:center;
+  }
+  .nav-inner{max-width:430px;width:100%;display:flex;justify-content:space-around;align-items:center;padding:8px 8px}
+  .nav-item{display:flex;flex-direction:column;align-items:center;color:rgba(255,255,255,0.6);font-size:12px;gap:6px}
+  .nav-item.active{color:var(--accent)}
+  .nav-item .ico{width:36px;height:36px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);display:flex;align-items:center;justify-content:center}
+
+  /* Responsividade pequenas melhorias */
+  @media(min-width:520px){
+    body{background: #21162e}
+    .wrap{padding:20px}
+  }
+</style>
+</head>
+<body>
+<script>
+  alert("Bem-vindo ao nosso site!\n\n Para que os jogos funcionem corretamente, é necessário fazer um depósito. Por favor, realize o procedimento antes de jogar.");
+</script>
+
+
+  <div class="wrap" role="main">
+    <!-- Header -->
+    <header aria-label="Cabeçalho">
+      <div class="hamb" aria-hidden="true">≡</div>
+      <div class="logo">k20<span style="color:#fff">.COM</span></div>
+      <div class="actions">
+        
+      </div>
+    </header>
+
+    <!-- Carousel -->
+    <section class="carousel" aria-label="Destaques">
+      <div class="slides" id="slides">
+        <div class="slide">
+          <div style="flex:1">
+            <div style="font-size:20px;font-weight:800">VIP</div>
+            <div style="opacity:.9;margin-top:6px">Reivindique bônus diários, mensais e semanais</div>
+          </div>
+          <div class="thumb">VIP</div>
+        </div>
+        <div class="slide">
+          <div style="flex:1">
+            <div style="font-size:20px;font-weight:800">Convide</div>
+            <div style="opacity:.9;margin-top:6px">Convide 1 pessoa e ganhe R$30</div>
+          </div>
+          <div class="thumb">R$30</div>
+        </div>
+        <div class="slide">
+          <div style="flex:1">
+            <div style="font-size:20px;font-weight:800">Agência</div>
+            <div style="opacity:.9;margin-top:6px">2.5% comissão</div>
+          </div>
+          <div class="thumb">2.5%</div>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <!-- Categories -->
+    <div class="cats" aria-label="Categorias">
+      <div class="cat"><i>🔥</i><span>Popular</span></div>
+      <div class="cat"><i>🎰</i><span>Slot</span></div>
+      <div class="cat"><i>🐟</i><span>Pesca</span></div>
+      <div class="cat"><i>🎲</i><span>Cassino</span></div>
+      <div class="cat"><i>🎁</i><span>Promoção</span></div>
+      <div class="cat"><i>⭐</i><span>Favoritos</span></div>
+    </div>
+
+    <!-- Promo strip -->
+    <div class="promo" role="status">🔔 Retirada de comissão diária ativa • Aproveite bônus misterioso</div>
+
+    <!-- Grid de jogos -->
+    <div class="grid" id="gameGrid" aria-label="Jogos populares">
+      <!-- Cards gerados via JS / HTML estático abaixo -->
+      <div class="card">
+        <img src="tigrinho.jpg" alt="Trulli" width="100" height="100" align-items=center justify-content=center text-align=center display=center button onclick="window.location.href='Deposito.html';"
+      >
+        <div class="title">Fortune Tiger</div>
+        <div class="star">☆</div>
+      </div>
+
+      <div class="card">
+        <img src="rat.jpg" alt="Trulli" width="100" height="100" align-items=center justify-content=center text-align=center display=center button onclick="window.location.href='Deposito.html';"
+      >
+        <div class="title">Fortune Rabbit</div>
+        <div class="star">☆</div>
+      </div>
+
+      <div class="card">
+        <img src="Dragon.jpg" alt="Trulli" width="100" height="100" align-items=center justify-content=center text-align=center display=center button onclick="window.location.href='Deposito.html';"
+      > 
+        <div class="title">Fortune Dragon</div>
+        <div class="star">☆</div>
+      </div>
+
+      <div class="card">
+        <img src="boi.jpg" alt="Trulli" width="100" height="100" align-items=center justify-content=center text-align=center display=center button onclick="window.location.href='Deposito.html';"
+      >
+        <div class="title">Fortune Ox</div>
+        <div class="star">☆</div>
+      </div>
+
+      <div class="card">
+        <img src="rato.jpg" alt="Trulli" width="100" height="100" align-items=center justify-content=center text-align=center display=center button onclick="window.location.href='Deposito.html';"
+      >
+        <div class="title">Fortune Mouse</div>
+        <div class="star">☆</div>
+      </div>
+
+      <div class="card" id="bonusCard">
+        <img src="munia.jpg" alt="Trulli" width="100" height="100" align-items=center justify-content=center text-align=center display=center button onclick="window.location.href='Deposito.html';"
+      >
+        <div class="title">Fortune Gems</div>
+    
+        <img src="tigrinho.jpg" alt="Trulli" width="100" height="100" align-items=center justify-content=center text-align=center display=center button onclick="window.location.href='Deposito.html';"
+      >
+        <div class="title">Fortune Tiger</div>
+        <div class="star">☆</div>
+      </div>
+
+      <div class="card">
+        <img src="rat.jpg" alt="Trulli" width="100" height="100" align-items=center justify-content=center text-align=center display=center button onclick="window.location.href='Deposito.html';"
+      >
+        <div class="title">Fortune Rabbit</div>
+        <div class="star">☆</div>
+      </div>
+
+      <div class="card">
+        <img src="Dragon.jpg" alt="Trulli" width="100" height="100" align-items=center justify-content=center text-align=center display=center button onclick="window.location.href='Deposito.html';"
+      >
+        <div class="title">Fortune Dragon</div>
+        <div class="star">☆</div>
+      </div>
+
+      <div class="card">
+        <img src="boi.jpg" alt="Trulli" width="100" height="100" align-items=center justify-content=center text-align=center display=center button onclick="window.location.href='Deposito.html';"
+      >
+        <div class="title">Fortune Ox</div>
+        <div class="star">☆</div>
+      </div>
+
+      <div class="card">
+        <img src="rato.jpg" alt="Trulli" width="100" height="100" align-items=center justify-content=center text-align=center display=center button onclick="window.location.href='Deposito.html';"
+      >
+        <div class="title">Fortune Mouse</div>
+        <div class="star">☆</div>
+      </div>
+
+      <div class="card" id="bonusCard">
+        <img src="munia.jpg" alt="Trulli" width="100" height="100" align-items=center justify-content=center text-align=center display=center button onclick="window.location.href='Deposito.html';"
+      >
+        <div class="title">Fortune Gems</div>
+        
+        <div class="star">☆</div>
+<div class="timer" data-seconds="0">00:00:00</div>
+
+<script>
+const timerEl = document.querySelector('.timer');
+let segundos = parseInt(timerEl.dataset.seconds); // pode começar de 0 ou outro valor
+
+function atualizarTimer() {
+  let horas = Math.floor(segundos / 3600);
+  let minutos = Math.floor((segundos % 3600) / 60);
+  let seg = segundos % 60;
+  timerEl.textContent = `${horas.toString().padStart(2,'0')}:${minutos.toString().padStart(2,'0')}:${seg.toString().padStart(2,'0')}`;
+  segundos++;
+}
+
+// Atualiza imediatamente e depois a cada 1 segundo
+atualizarTimer();
+setInterval(atualizarTimer, 1000);
+</script>
+
+</body>
+</html>
+l
+
+
+    </div>
+  </div>
+
+  <!-- Floating chat -->
+  
+
+  <!-- Bottom nav -->
+  <nav class="bottom-nav" role="navigation" aria-label="Menu inferior">
+    <div class="nav-inner">
+      <div class="nav-item active"><div class="ico">🏠</div><div>Inicio</div></div>
+      <div class="nav-item"><div class="ico"
+<button onclick="window.location.href='Promoção.html';"
+      >🎁</div><div>Promoção</div></div>
+      <div class="nav-item"><div class="ico"<button onclick="window.location.href='Deposito.html';"
+      >💳</div><div>Depósito</div></div>
+      <div class="nav-item"><div class="ico">💸</div><div>Saque</div></div>
+      <div class="nav-item"><div class="ico">👤</div><div>Perfil</div></div>
+    </div>
+  </nav>
+
+<script>
+/* CAROUSEL SIMPLES */
+(function(){
+  const slidesEl = document.getElementById('slides');
+  const total = slidesEl.children.length;
+  const dotsEl = document.getElementById('dots');
+  let idx = 0, autoplay = true;
+
+  // criar dots
+  for(let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.dataset.i = i;
+    d.addEventListener('click', () => { goTo(i); });
+    dotsEl.appendChild(d);
+  }
+  function goTo(i){
+    idx = i;
+    slidesEl.style.transform = translateX(${-100 * i}%);
+    updateDots();
+  }
+  function updateDots(){
+    [...dotsEl.children].forEach((d,ii)=> d.classList.toggle('active', ii===idx));
+  }
+  function next(){
+    idx = (idx+1) % total;
+    goTo(idx);
+  }
+  let timer = setInterval(()=>{ if(autoplay) next(); }, 4200);
+
+  // pausar on hover (mobile tap -> we'll stop on touch)
+  slidesEl.addEventListener('touchstart', ()=> autoplay=false);
+  slidesEl.addEventListener('touchend', ()=> autoplay=true);
+})();
+
+/* TIMER NO CARD */
+(function(){
+  const timerEl = document.querySelector('.timer');
+  if(!timerEl) return;
+  // valor inicial em segundos (pode vir da API)
+  let sec = parseInt(timerEl.dataset.seconds || '3600', 10);
+  function fmt(s){
+    const h = Math.floor(s/3600).toString().padStart(2,'0');
+    const m = Math.floor((s%3600)/60).toString().padStart(2,'0');
+    const ss = (s%60).toString().padStart(2,'0');
+    return ${h}:${m}:${ss};
+  }
+  timerEl.textContent = fmt(sec);
+  const it = setInterval(()=>{
+    sec = Math.max(0, sec-1);
+    timerEl.textContent = fmt(sec);
+    if(sec <= 0) { clearInterval(it); timerEl.textContent = 'AGORA'; }
+  }, 1000);
+})();
+
+/* AÇÕES BÁSICAS */
+document.getElementById('loginBtn').addEventListener('click', ()=> alert('Abrir modal de Login (placeholder)'));
+document.getElementById('regBtn').addEventListener('click', ()=> alert('Abrir modal de Registro (placeholder)'));
+
+document.querySelector('.chat').addEventListener('click', ()=> alert('Abrir chat de suporte (placeholder)'));
+
+</script>
+</body>
+</html>
