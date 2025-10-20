@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Depósito0204</title>
+  <style>
+    :root{
+      --bg:#2c2440;
+      --panel:#342944;
+      --accent:#8b63ff;
+      --accent-2:#6e3bff;
+      --muted:#a293b8;
+      --glass: rgba(255,255,255,0.03);
+      --card: rgba(255,255,255,0.02);
+      --gold: #f5c04a;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background: linear-gradient(180deg,var(--bg), #211834 120%); color:#efe8ff;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; padding:24px;
+      display:flex; align-items:flex-start; justify-content:center;
+    }
+
+    .wrapper{width:100%; max-width:420px}
+
+    header{display:flex;align-items:center;gap:12px;padding:18px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.03));backdrop-filter:blur(6px);}
+    .title{font-size:20px;font-weight:700}
+    .sub{font-size:13px;color:var(--muted)}
+    .icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center}
+
+    .card{margin-top:16px;padding:18px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));box-shadow:0 6px 20px rgba(0,0,0,0.5);}
+    .cta{display:block;width:100%;padding:14px;border-radius:10px;border:2px solid rgba(255,255,255,0.04);background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;font-weight:700;text-align:center;margin-bottom:14px}
+
+    .section-title{color:var(--muted);font-size:14px;margin:10px 0}
+
+    .payment-pill{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    .payment-pill .pix{font-weight:700;background:linear-gradient(90deg,#ffe9a8,#ffc85a);padding:6px 8px;border-radius:8px;color:#2a1f00}
+
+    .input-amount{width:100%;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-size:15px}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    .amt{padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.04));text-align:center;font-weight:700;cursor:pointer;border:1px solid rgba(255,255,255,0.02)}
+    .amt.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 6px 18px rgba(110,59,255,0.22)}
+
+    .deposit-btn{position:sticky;bottom:14px;margin-top:20px;padding:14px;border-radius:14px;background:linear-gradient(90deg, rgba(140,90,255,0.18), rgba(110,59,255,0.14));text-align:center;color:rgba(255,255,255,0.7);font-weight:700;border:1px solid rgba(255,255,255,0.03)}
+    .deposit-btn.enabled{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff}
+
+    /* bottom nav mock */
+    .nav{display:flex;gap:18px;justify-content:space-between;padding:12px;margin-top:18px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.03));}
+    .nav-item{flex:1;text-align:center;padding:8px 6px;border-radius:10px;color:var(--muted)}
+    .nav-item.active{color:#fff}
+
+    @media (max-width:420px){body{padding:10px}.wrapper{max-width:100%}}
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="icon">🚨</div>
+      <div>
+        <div class="title">aviso </div>
+        <div class="sub">para que os jogos funcione é necessário fazer um depósito de no mínimo r$ 30,00</div>
+      </div>
+    </header>
+
+    <div class="card">
+      <button class="cta">Depósito on-line</button>
+
+      <div class="section-title">Pagamento</div>
+      <div class="payment-pill"><span class="pix">PIX 🔥</span><span style="font-weight:600"> — pagamento instantâneo</span></div>
+
+      <div class="section-title">Montante</div>
+      <input id="custom" class="input-amount" placeholder="R$ 30 - 50.000" />
+
+      <div class="grid" id="grid"> 
+      
+        <button onclick="window.location.href='30.html';" style="background-color:#2d274b ; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">
+ 30,00
+</button>
+
+        <button onclick="window.location.href='50.html';" style="background-color:#2d274b ; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">50,00
+        </button>
+        
+<button onclick="window.location.href='30.html';" style="background-color:#2d274b ; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">
+ 80,00
+</button>
+
+        <button onclick="window.location.href='50.html';" style="background-color:#2d274b ; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">100,00
+        </button>
+        <button onclick="window.location.href='30.html';" style="background-color:#2d274b ; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">
+ 150,00
+</button>
+
+        <button onclick="window.location.href='50.html';" style="background-color:#2d274b ; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">200,00
+        </button>
+        <button onclick="window.location.href='30.html';" style="background-color:#2d274b ; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">
+ 300,00
+</button>
+
+        <button onclick="window.location.href='50.html';" style="background-color:#2d274b ; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">500,00
+        </button>
+      </div>
+
+      
+    </div>
+
+    <div class="nav">
+      <div class="nav-item"><button onclick="window.location.href='mateus.html';"></button>Início</div>
+      <div class="nav-item"><button onclick="window.location.href='Promoção.html';"></button>Promoção</div>
+      <div class="nav-item active">Depósito</div>
+      <div class="nav-item">Saque</div>
+      <div class="nav-item">Perfil</div>
+    </div>
+  </div>
+
+  <script>
+    // Simple interaction: select amount, fill input, enable deposit
+    
+    }
+
+    grid.addEventListener('click', (e)=>{
+      if(!e.target.classList.contains('amt')) return;
+      Array.from(grid.children).forEach(n=>n.classList.remove('active'));
+      e.target.classList.add('active');
+      input.value = e.target.textContent;
+      enableIfValid();
+    });
+
+    input.addEventListener('input', ()=>{
+      Array.from(grid.children).forEach(n=>n.classList.remove('active'));
+      enableIfValid();
+    });
+
+    deposit.addEventListener('click', ()=>{
+      if(!deposit.classList.contains('enabled')) return;
+      alert('Simulação: solicitando depósito de ' + input.value);
+    });
+  </script>
+</body>
+</html>

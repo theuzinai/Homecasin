@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Depósito — Exemplo (imagem fixa + copiar)</title>
+<style>
+  :root{
+    --bg1:#1b1330;
+    --bg2:#29143f;
+    --accent:#7c2cff;
+    --accent-2:#ffb84d;
+    --muted:#bfb7d8;
+  }
+  *{box-sizing:border-box;font-family: Inter, system-ui, Arial, sans-serif}
+  body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#fff;display:flex;align-items:center;justify-content:center;padding:20px}
+  .frame{width:420px;max-width:96vw;background:rgba(255,255,255,0.02);border-radius:16px;padding:18px 18px 26px;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  header h1{font-size:18px;margin:0;font-weight:600}
+  .muted{color:var(--muted);font-size:13px}
+  .notice{font-size:13px;color:var(--muted);line-height:1.4;margin:10px 0 18px}
+  .amount{font-size:28px;font-weight:800;color:var(--accent-2);text-align:center;margin:6px 0 12px}
+  .image-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .image-box{width:210px;height:210px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .image-box img{width:100%;height:100%;object-fit:contain;display:block}
+  .copy-btn{margin-top:6px;padding:12px 18px;border-radius:8px;border:0;cursor:pointer;font-weight:700;background:linear-gradient(90deg,var(--accent),#5a0cff);color:#fff}
+  .small-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+  .label{font-size:13px;color:var(--muted)}
+  .code-id{font-size:13px;color:#d6cfff;display:flex;align-items:center;gap:8px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:rgba(0,0,0,0.7);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600}
+  @media (max-width:420px){
+    .frame{padding:14px}
+    .image-box{width:170px;height:170px;}
+  }
+</style>
+</head>
+<body>
+  <div class="frame" role="main" aria-label="Tela de depósito com imagem fixa">
+    <header>
+      <h1>Depósito</h1>
+      <div class="muted">Finalizar</div>
+    </header>
+
+    <div class="notice">
+      • Abra seu aplicativo de pagamento e digitalize ou copie o código QR abaixo para concluir sua compra.<br>
+      <br>
+      • Este código QR só pode ser pago uma vez. Se precisar pagar novamente, volte e recarregue.
+
+    </div>
+
+    <div class="amount">R$ 50,00</div>
+
+    <div class="image-wrap">
+      <div class="image-box" id="imageBox" aria-hidden="false">
+        <img id="fixedImage" alt="Comprovante (imagem fixa)">
+      </div>
+
+      <button id="copyBtn" class="copy-btn" title="Copiar código">📋 Copiar código</button>
+
+      <div class="small-row">
+        <div class="label">Código</div>
+        <div class="code-id">. ⧉</div>
+      </div>
+
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+        <div class="muted" style="font-size:13px">
+          Tempo efetivo: <strong id="timer">23h 59m 25s</strong>
+        </div>
+        <div style="color:#ffd7a8;font-weight:700">Pendente</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ======= CONFIG =======
+    // Troque para o nome/URL da sua imagem fixa, ex: 'minha-imagem.png' ou 'https://.../comprovante.jpg'
+    const IMAGE_SRC = 'qr50.png';
+    const FIXED_CODE = '00020126580014BR.GOV.BCB.PIX013699ccd060-43a4-4ea7-9c37-497936c817a2520400005303986540550.005802BR5925Mateus Filipe Silva Andra6009SAO PAULO62140510HUVJcpNxaz63048CAA';
+    // ======================
+
+    // colocar a imagem fixa e fallback SVG se não existir
+    const img = document.getElementById('fixedImage');
+    const fallbackSVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><rect width='100%' height='100%' fill='%23ffffff'/><text x='50%' y='48%' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-size='22' font-family='Arial, Helvetica, sans-serif'>Imagem fixa</text><text x='50%' y='60%' dominant-baseline='middle' text-anchor='middle' fill='%23bbb' font-size='14'>Substitua IMAGE_SRC no script</text></svg>`;
+    const fallbackDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(fallbackSVG);
+
+    img.src = IMAGE_SRC;
+    img.onerror = function(){ this.onerror = null; this.src = fallbackDataUrl; };
+
+    // copiar para área de transferência (com fallback)
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(FIXED_CODE);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = FIXED_CODE;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showToast('Texto copiado: ' + FIXED_CODE);
+        copyBtn.textContent = '✅ Código copiado';
+        setTimeout(()=> copyBtn.textContent = '📋 Copiar código', 1600);
+      } catch {
+        showToast('Erro ao copiar automaticamente. Copie manualmente: ' + FIXED_CODE);
+      }
+    });
+
+    function showToast(msg){
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(()=>{ t.style.opacity=0; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),300)},1400);
+    }
+
+    // cronômetro (inicia em 23:59:25)
+    let totalSeconds = 23*3600 + 59*60 + 25;
+    const timerEl = document.getElementById('timer');
+
+    function formatTime(sec){
+      const h = Math.floor(sec/3600);
+      const m = Math.floor((sec%3600)/60);
+      const s = sec%60;
+      return `${h}h ${m}m ${s}s`;
+    }
+
+    function tick(){
+      if(totalSeconds <= 0){
+        timerEl.textContent = "Expirado";
+        clearInterval(loop);
+        return;
+      }
+      timerEl.textContent = formatTime(totalSeconds);
+      totalSeconds--;
+    }
+
+    tick();
+    const loop = setInterval(tick,1000);
+  </script>
+</body>
+</html>
